@@ -20,7 +20,7 @@ Press `a` to open Android or `i` to open iOS. You can also use `npm run android`
 
 ## Appearance and language
 
-The app follows the device’s light or dark appearance. The device’s preferred language selects Thai or English, with English used for other languages. Prices stay in USD with locale-aware formatting. Product titles and descriptions are displayed as supplied by the API.
+The app follows the device’s light or dark appearance. On supported iOS 26+ devices, the bottom tab bar uses native Liquid Glass. The solid tab bar is used on other platforms and when Reduce Transparency is enabled. The device’s preferred language selects Thai or English, with English used for other languages. Prices stay in USD with locale-aware formatting. Product titles and descriptions are displayed as supplied by the API.
 
 ## Verify
 

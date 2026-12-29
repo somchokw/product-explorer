@@ -1,16 +1,19 @@
-import { useState } from 'react';
+import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
+import { useContext, useState } from 'react';
 import { FlatList, RefreshControl, View } from 'react-native';
 import { catalogStyles } from '../../components/catalogStyles';
 import { ProductRow } from '../../components/ProductRow';
 import { Status } from '../../components/Status';
 import { useLocalization } from '../../localization';
 import type { OpenProduct } from '../../navigations/types';
-import { useAppearance } from '../../theme';
+import { space, useAppearance } from '../../theme';
 import { useProductsViewModel } from '../../viewModels/useProductsViewModel';
 import { CatalogOptions } from './components/CatalogOptions';
 import { optionStyles } from './styles';
 
-export function ProductsScreen({ onOpen }: { onOpen: OpenProduct }) {
+export function ProductsScreen({ onOpen, overlayTabBar }: { onOpen: OpenProduct; overlayTabBar?: boolean }) {
+  const tabBarHeight = useContext(BottomTabBarHeightContext) ?? 0;
+  const bottomPadding = space.lg + (overlayTabBar ? tabBarHeight : 0);
   const { colors, dark } = useAppearance();
   const { copy, locale } = useLocalization();
   const viewModel = useProductsViewModel(locale);
@@ -45,7 +48,7 @@ export function ProductsScreen({ onOpen }: { onOpen: OpenProduct }) {
         accessibilityLabel={copy.products}
         data={products}
         keyExtractor={product => String(product.id)}
-        contentContainerStyle={catalogStyles.list}
+        contentContainerStyle={[catalogStyles.list, { paddingBottom: bottomPadding }]}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
