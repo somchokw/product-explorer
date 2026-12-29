@@ -4,12 +4,30 @@
     "slug": "product-explorer-starter",
     "version": "1.2.0",
     "orientation": "portrait",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true
     },
     "android": {
       "package": "com.example.productexplorerstarter"
-    }
+    },
+    "plugins": [
+      [
+        "expo-localization",
+        {
+          "supportedLocales": {
+            "ios": [
+              "en",
+              "th"
+            ],
+            "android": [
+              "en",
+              "th"
+            ]
+          }
+        }
+      ],
+      "expo-font"
+    ]
   }
 }

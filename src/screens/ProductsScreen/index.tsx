@@ -1,54 +1,28 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { FlatList, RefreshControl, View } from 'react-native';
-import { fetchProducts } from '../../api/products';
 import { catalogStyles } from '../../components/catalogStyles';
 import { ProductRow } from '../../components/ProductRow';
 import { Status } from '../../components/Status';
-import { useFavorites } from '../../contexts/FavoritesContext';
-import { copy } from '../../copy';
+import { useLocalization } from '../../localization';
 import type { OpenProduct } from '../../navigations/types';
-import { colors } from '../../theme';
-import type { Product } from '../../types/product';
-
-type RequestStatus = 'loading' | 'refreshing' | 'ready' | 'error';
+import { useAppearance } from '../../theme';
+import { useProductsViewModel } from '../../viewModels/useProductsViewModel';
+import { CatalogOptions } from './components/CatalogOptions';
+import { optionStyles } from './styles';
 
 export function ProductsScreen({ onOpen }: { onOpen: OpenProduct }) {
-  const [products, setProducts] = useState<Product[] | null>(null);
-  const [status, setStatus] = useState<RequestStatus>('loading');
-  const request = useRef<AbortController | null>(null);
-  const favorites = useFavorites();
-
-  const load = useCallback(async (nextStatus: 'loading' | 'refreshing') => {
-    if (request.current) return;
-    const controller = new AbortController();
-    request.current = controller;
-    setStatus(nextStatus);
-
-    try {
-      const result = await fetchProducts(controller.signal);
-      if (controller.signal.aborted) return;
-      setProducts(result);
-      setStatus('ready');
-    } catch {
-      if (!controller.signal.aborted) setStatus('error');
-    } finally {
-      if (request.current === controller) request.current = null;
-    }
-  }, []);
-
-  useEffect(() => {
-    void load('loading');
-    return () => {
-      request.current?.abort();
-      request.current = null;
-    };
-  }, [load]);
+  const { colors, dark } = useAppearance();
+  const { copy, locale } = useLocalization();
+  const viewModel = useProductsViewModel(locale);
+  const { products, favorites, hasError, refreshing, reload, category, setCategory } = viewModel;
+  const [sheet, setSheet] = useState<'category' | 'sort' | null>(null);
+  const styles = dark ? optionStyles.dark : optionStyles.light;
 
   if (!products) {
     return (
       <View style={catalogStyles.empty}>
-        {status === 'error' ? (
-          <Status title={copy.loadError} retry={() => void load('loading')} />
+        {hasError ? (
+          <Status title={copy.loadError} retry={reload} />
         ) : (
           <Status title={copy.loading} loading />
         )}
@@ -57,32 +31,52 @@ export function ProductsScreen({ onOpen }: { onOpen: OpenProduct }) {
   }
 
   return (
-    <FlatList
-      accessibilityLabel={copy.products}
-      data={products}
-      keyExtractor={product => String(product.id)}
-      contentContainerStyle={catalogStyles.list}
-      refreshControl={
-        <RefreshControl
-          refreshing={status === 'refreshing'}
-          onRefresh={() => void load('refreshing')}
-          tintColor={colors.accent}
-          colors={[colors.accent]}
-        />
-      }
-      ListHeaderComponent={status === 'error' ? (
-        <Status title={copy.refreshError} retry={() => void load('refreshing')} />
-      ) : undefined}
-      ListEmptyComponent={
-        <View style={catalogStyles.empty}><Status title={copy.emptyProducts} /></View>
-      }
-      renderItem={({ item }) => (
-        <ProductRow
-          product={item}
-          isFavorite={favorites.products.has(item.id)}
-          onOpen={() => onOpen(item)}
-        />
-      )}
-    />
+    <View style={styles.screen}>
+      <CatalogOptions
+        sheet={sheet}
+        openSheet={setSheet}
+        category={category}
+        categories={viewModel.categories}
+        selectCategory={setCategory}
+        sort={viewModel.sort}
+        selectSort={viewModel.setSort}
+      />
+      <FlatList
+        accessibilityLabel={copy.products}
+        data={products}
+        keyExtractor={product => String(product.id)}
+        contentContainerStyle={catalogStyles.list}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={reload}
+            tintColor={colors.accent}
+            colors={[colors.accent]}
+          />
+        }
+        ListHeaderComponent={hasError ? (
+          <Status title={copy.refreshError} retry={reload} />
+        ) : undefined}
+        ListEmptyComponent={
+          <View style={catalogStyles.empty}>
+            {category === null ? (
+              <Status title={copy.emptyProducts} />
+            ) : (
+              <Status
+                title={copy.noMatches}
+                action={{ label: copy.clearFilter, onPress: () => setCategory(null) }}
+              />
+            )}
+          </View>
+        }
+        renderItem={({ item }) => (
+          <ProductRow
+            product={item}
+            isFavorite={favorites.has(item.id)}
+            onOpen={() => onOpen(item)}
+          />
+        )}
+      />
+    </View>
   );
 }

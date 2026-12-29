@@ -1,13 +1,13 @@
 import { StyleSheet } from 'react-native';
-import { colors, space } from '../../../theme';
+import { darkColors, lightColors, space, type Palette } from '../../../theme';
 
-export const styles = StyleSheet.create({
+const createStyles = (colors: Palette) => StyleSheet.create({
   content: { padding: space.lg, paddingBottom: space.xxl, gap: space.lg },
   image: { height: 250, borderWidth: 1, borderColor: colors.border, padding: space.xl },
   summary: { gap: space.sm },
-  category: { color: colors.accent, fontWeight: '600', fontSize: 14 },
-  title: { color: colors.ink, fontSize: 26, fontWeight: '700' },
-  price: { color: colors.accent, fontSize: 22, fontWeight: '700' },
+  category: { color: colors.accent, fontSize: 14 },
+  title: { color: colors.ink, fontSize: 26 },
+  price: { color: colors.accent, fontSize: 22 },
   button: {
     minHeight: 48,
     backgroundColor: colors.accent,
@@ -20,8 +20,10 @@ export const styles = StyleSheet.create({
   },
   saved: { backgroundColor: colors.tint },
   pressed: { opacity: 0.8 },
-  buttonLabel: { color: colors.surface, fontWeight: '700', textAlign: 'center' },
+  buttonLabel: { color: colors.onAccent, textAlign: 'center' },
   savedLabel: { color: colors.accent },
-  heading: { color: colors.ink, fontWeight: '700', fontSize: 18 },
+  heading: { color: colors.ink, fontSize: 18 },
   description: { color: colors.secondary, lineHeight: 23, fontSize: 16 },
 });
+
+export const detailStyles = { light: createStyles(lightColors), dark: createStyles(darkColors) };

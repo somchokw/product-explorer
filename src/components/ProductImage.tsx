@@ -1,19 +1,21 @@
+import { AppText } from './AppText';
 import { useState } from 'react';
-import { Image, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
-import { copy } from '../copy';
-import { colors, space } from '../theme';
+import { Image, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { useLocalization } from '../localization';
+import { lightColors, space } from '../theme';
 
 export function ProductImage({ uri, style }: { uri: string; style: StyleProp<ViewStyle> }) {
   return <ImageContent key={uri} uri={uri} style={style} />;
 }
 
 function ImageContent({ uri, style }: { uri: string; style: StyleProp<ViewStyle> }) {
+  const { copy } = useLocalization();
   const [failed, setFailed] = useState(false);
 
   return (
     <View style={[styles.frame, style]}>
       {failed || !uri ? (
-        <Text style={styles.fallback}>{copy.imageUnavailable}</Text>
+        <AppText style={styles.fallback}>{copy.imageUnavailable}</AppText>
       ) : (
         <Image
           source={{ uri }}
@@ -28,7 +30,7 @@ function ImageContent({ uri, style }: { uri: string; style: StyleProp<ViewStyle>
 
 const styles = StyleSheet.create({
   frame: {
-    backgroundColor: colors.surface,
+    backgroundColor: lightColors.imageCanvas,
     borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
@@ -36,5 +38,5 @@ const styles = StyleSheet.create({
     padding: space.sm,
   },
   image: { width: '100%', height: '100%' },
-  fallback: { color: colors.secondary, textAlign: 'center', fontSize: 12 },
+  fallback: { color: lightColors.secondary, textAlign: 'center', fontSize: 12 },
 });

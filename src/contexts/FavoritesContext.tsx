@@ -4,6 +4,7 @@ import type { Product } from '../types/product';
 type Favorites = {
   products: ReadonlyMap<number, Product>;
   toggleFavorite: (product: Product) => void;
+  removeFavorite: (id: number) => void;
 };
 
 const FavoritesContext = createContext<Favorites | null>(null);
@@ -20,8 +21,17 @@ export function FavoritesProvider({ children }: PropsWithChildren) {
     });
   }
 
+  function removeFavorite(id: number) {
+    setProducts(current => {
+      if (!current.has(id)) return current;
+      const next = new Map(current);
+      next.delete(id);
+      return next;
+    });
+  }
+
   return (
-    <FavoritesContext.Provider value={{ products, toggleFavorite }}>
+    <FavoritesContext.Provider value={{ products, toggleFavorite, removeFavorite }}>
       {children}
     </FavoritesContext.Provider>
   );

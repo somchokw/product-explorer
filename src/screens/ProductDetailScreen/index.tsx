@@ -1,39 +1,42 @@
+import { AppText } from '../../components/AppText';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { ProductImage } from '../../components/ProductImage';
-import { formatPrice } from '../../components/ProductRow';
-import { useFavorites } from '../../contexts/FavoritesContext';
-import { copy } from '../../copy';
+import { useProductDetailViewModel } from '../../viewModels/useProductDetailViewModel';
+import { useLocalization } from '../../localization';
+import { useAppearance } from '../../theme';
 import type { RootStackParams } from '../../navigations/types';
-import { styles } from './styles';
+import { detailStyles } from './styles';
 
 type Props = Pick<NativeStackScreenProps<RootStackParams, 'ProductDetail'>, 'route'>;
 
 export function ProductDetailScreen({ route }: Props) {
   const { product } = route.params;
-  const { products, toggleFavorite } = useFavorites();
-  const isFavorite = products.has(product.id);
+  const { isFavorite, toggleFavorite } = useProductDetailViewModel(product);
+  const { dark } = useAppearance();
+  const { copy, formatCategory, formatPrice } = useLocalization();
+  const styles = dark ? detailStyles.dark : detailStyles.light;
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
       <ProductImage uri={product.image} style={styles.image} />
       <View style={styles.summary}>
-        <Text style={styles.category}>{product.category}</Text>
-        <Text accessibilityRole="header" style={styles.title}>{product.title}</Text>
-        <Text style={styles.price}>{formatPrice(product.price)}</Text>
+        <AppText weight="semibold" style={styles.category}>{formatCategory(product.category)}</AppText>
+        <AppText accessibilityRole="header" weight="bold" style={styles.title}>{product.title}</AppText>
+        <AppText weight="bold" style={styles.price}>{formatPrice(product.price)}</AppText>
       </View>
       <Pressable
         accessibilityRole="button"
-        onPress={() => toggleFavorite(product)}
+        onPress={toggleFavorite}
         style={({ pressed }) => [styles.button, isFavorite && styles.saved, pressed && styles.pressed]}
       >
-        <Text style={[styles.buttonLabel, isFavorite && styles.savedLabel]}>
+        <AppText weight="bold" style={[styles.buttonLabel, isFavorite && styles.savedLabel]}>
           {isFavorite ? copy.removeFavorite : copy.addFavorite}
-        </Text>
+        </AppText>
       </Pressable>
       <View style={styles.summary}>
-        <Text accessibilityRole="header" style={styles.heading}>{copy.description}</Text>
-        <Text style={styles.description}>{product.description}</Text>
+        <AppText accessibilityRole="header" weight="bold" style={styles.heading}>{copy.description}</AppText>
+        <AppText style={styles.description}>{product.description}</AppText>
       </View>
     </ScrollView>
   );

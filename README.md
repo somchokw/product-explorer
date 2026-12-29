@@ -1,6 +1,6 @@
 # Product Explorer
 
-An Expo and TypeScript app for browsing the Fake Store catalog, viewing product details and saving favorites. The Products and Favorites tabs both open the same detail screen.
+An Expo and TypeScript app for browsing the Fake Store catalog, viewing product details and saving favorites. The Products and Favorites tabs both open the same detail screen. The Products screen offers category filtering and sorting by price or name through bottom sheets.
 
 ## Prerequisites
 
@@ -18,6 +18,10 @@ npm start
 
 Press `a` to open Android or `i` to open iOS. You can also use `npm run android` or `npm run ios`. For Expo Go on a physical device, scan the displayed QR code while connected to the same network.
 
+## Appearance and language
+
+The app follows the device’s light or dark appearance. The device’s preferred language selects Thai or English, with English used for other languages. Prices stay in USD with locale-aware formatting. Product titles and descriptions are displayed as supplied by the API.
+
 ## Verify
 
 ```sh
@@ -25,14 +29,17 @@ npm run typecheck
 npm test
 ```
 
-The tests use Jest and React Native Testing Library with mocked network responses. They cover initial product loading and selection, an API failure and retry, an empty catalog, refresh recovery, favorite state shared across screens, and image fallback.
+The tests use Jest and React Native Testing Library with mocked network responses. They cover initial product loading and selection, an API failure and retry, an empty catalog, refresh recovery, favorite state shared across screens, image fallback, Thai copy, category and price sorting, and invalid API data.
 
 ## Implementation
 
-- **Expo and React Native** provide the runtime and native UI. The catalog uses `FlatList` and pull-to-refresh.
+- **Expo and React Native** are inherited from the supplied starter. The assignment requires React Native and supports either mobile platform. The catalog uses `FlatList` and pull-to-refresh.
+- **MVVM** keeps views in `src/screens`, view models in `src/viewModels`, and the product contract, API and favorites model in `src/types`, `src/api` and `src/contexts`. View models expose screen state and actions.
 - **React Navigation** uses a bottom-tab navigator inside a typed native stack. The detail route carries the selected product snapshot, so it can open from either tab.
 - **React Context** stores favorites by product ID above the navigator. This gives every screen the same favorite status and prevents duplicate entries.
-- **Fetch** loads `https://fakestoreapi.com/products`. A failed refresh keeps the last successful catalog visible and offers a retry. Images display a text placeholder if they cannot load.
+- **Expo Localization** reads the preferred locale. The interface uses typed English and Thai catalogs. Expo System UI supports automatic appearance in Android builds.
+- **Lucide** provides the navigation and catalog icons. **Noto Sans Thai** is bundled in Regular, Semibold and Bold under the [SIL Open Font License 1.1](licenses/Noto-Sans-Thai-OFL.txt).
+- **TanStack Query** manages catalog requests, cancellation, caching and refetches. **Zod** validates the product payload before it enters the cache. The request loads `https://fakestoreapi.com/products`. A failed refresh keeps the last successful catalog visible and offers a retry. Images display a text placeholder if they cannot load.
 
 ## Assumptions and limitations
 
