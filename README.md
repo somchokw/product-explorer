@@ -20,7 +20,10 @@ Press `a` to open Android or `i` to open iOS. You can also use `npm run android`
 
 ## User guide
 
-[Watch the Android walkthrough (MP4)](docs/app-walkthrough.mp4). The video shows the Thai interface, from opening a product photo full-screen to saving the item and finding it in Favorites.
+Both videos show how to open a product photo full-screen, save the item, and find it in Favorites.
+
+- [iOS walkthrough in English (MP4)](docs/app-walkthrough-ios.mp4)
+- [Android walkthrough in Thai (MP4)](docs/app-walkthrough.mp4)
 
 1. Open **Products** (สินค้า) and tap a product to see its photo, price, and description.
 2. Tap the photo to open it full-screen. Pinch or double-tap to zoom, then tap **Close image** (ปิดรูป) to return to the details.
