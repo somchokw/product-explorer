@@ -1,35 +1,64 @@
-import React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { StyleSheet, Text, View } from 'react-native';
+import { createNativeStackNavigator, type NativeStackScreenProps } from '@react-navigation/native-stack';
+import { Text } from 'react-native';
+import { FavoritesProvider } from './src/contexts/FavoritesContext';
+import { copy } from './src/copy';
+import type { HomeTabParams, OpenProduct, RootStackParams } from './src/navigations/types';
+import { FavoritesScreen } from './src/screens/FavoritesScreen';
+import { ProductDetailScreen } from './src/screens/ProductDetailScreen';
+import { ProductsScreen } from './src/screens/ProductsScreen';
+import { colors } from './src/theme';
 
-type RootStackParams = { Home: undefined; ProductDetail: { productId: number } };
 const Stack = createNativeStackNavigator<RootStackParams>();
-const Tabs = createBottomTabNavigator();
+const Tabs = createBottomTabNavigator<HomeTabParams>();
 
-function Placeholder({ title }: { title: string }) {
-  return <View style={styles.container}>
-    <Text style={styles.title}>{title}</Text>
-    <Text>Implement this screen as part of the assignment.</Text>
-  </View>;
+const theme = {
+  ...DefaultTheme,
+  colors: {
+    ...DefaultTheme.colors,
+    primary: colors.accent,
+    background: colors.canvas,
+    card: colors.surface,
+    text: colors.ink,
+    border: colors.border,
+  },
+};
+
+function HomeTabs({ navigation }: NativeStackScreenProps<RootStackParams, 'Home'>) {
+  const openProduct: OpenProduct = product => navigation.navigate('ProductDetail', { product });
+
+  return (
+    <Tabs.Navigator screenOptions={({ route }) => ({
+      tabBarActiveTintColor: colors.accent,
+      tabBarInactiveTintColor: colors.secondary,
+      tabBarIcon: ({ color, size }) => (
+        <Text style={{ color, fontSize: size }}>{route.name === 'Products' ? '▦' : '♥'}</Text>
+      ),
+    })}>
+      <Tabs.Screen name="Products" options={{ title: copy.products }}>
+        {() => <ProductsScreen onOpen={openProduct} />}
+      </Tabs.Screen>
+      <Tabs.Screen name="Favorites" options={{ title: copy.favorites }}>
+        {() => <FavoritesScreen onOpen={openProduct} />}
+      </Tabs.Screen>
+    </Tabs.Navigator>
+  );
 }
-function ProductsScreen() { return <Placeholder title="Products" />; }
-function FavoritesScreen() { return <Placeholder title="Favorites" />; }
-function ProductDetailScreen() { return <Placeholder title="Product Detail" />; }
-function HomeTabs() {
-  return <Tabs.Navigator screenOptions={{ headerShown: false }}>
-    <Tabs.Screen name="Products" component={ProductsScreen} />
-    <Tabs.Screen name="Favorites" component={FavoritesScreen} />
-  </Tabs.Navigator>;
-}
+
 export default function App() {
-  return <NavigationContainer><Stack.Navigator>
-    <Stack.Screen name="Home" component={HomeTabs} options={{ headerShown: false }} />
-    <Stack.Screen name="ProductDetail" component={ProductDetailScreen} options={{ title: 'Product Detail' }} />
-  </Stack.Navigator></NavigationContainer>;
+  return (
+    <FavoritesProvider>
+      <NavigationContainer theme={theme}>
+        <Stack.Navigator>
+          <Stack.Screen name="Home" component={HomeTabs} options={{ headerShown: false }} />
+          <Stack.Screen
+            name="ProductDetail"
+            component={ProductDetailScreen}
+            options={{ title: copy.detail, headerBackButtonDisplayMode: 'minimal' }}
+          />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </FavoritesProvider>
+  );
 }
-const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20, gap: 12 },
-  title: { fontSize: 24, fontWeight: 'bold' },
-});

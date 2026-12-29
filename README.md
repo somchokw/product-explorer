@@ -1,51 +1,43 @@
-# React Native Product Explorer Starter
+# Product Explorer
 
-A reusable TypeScript + Expo starter for building a product explorer app with React Navigation.
+An Expo and TypeScript app for browsing the Fake Store catalog, viewing product details and saving favorites. The Products and Favorites tabs both open the same detail screen.
 
-## Use this template
+## Prerequisites
 
-1. Click **Use this template** on GitHub.
-2. Create a new repository from the `main` branch.
-3. Clone the generated repository.
-4. Update the app name, Expo slug, and Android package in `app.json`.
-5. Follow the setup steps below.
+- Node.js 22 or later and npm
+- Android Studio with an Android emulator, or macOS with Xcode and an iOS simulator
+- A compatible Expo Go installation or an Expo development build for the starter's Expo SDK 57
+- Internet access to load the catalog and product images
 
-## Included
+## Install and run
 
-- Expo SDK 57, React Native 0.86.3, and React 19.2.3
-- Stack and bottom-tab navigation with placeholder screens
-- A `Product` TypeScript type
-- Jest + jest-expo configuration and a starter smoke test
-- AsyncStorage dependency
-- A committed npm lockfile for reproducible installs
-
-**Not included:** API fetching, product UI, favorites logic, persistence logic, error handling, or assignment-specific tests.
-
-## Setup
-
-Use a compatible Node.js LTS version and npm, plus a supported emulator or device.
-
-```bash
+```sh
 npm ci
-npx expo install --check
-npm run typecheck
-npm test
 npm start
 ```
 
-If `expo install --check` reports version mismatches, run `npx expo install --fix`, then repeat the checks and commit the updated lockfile.
+Press `a` to open Android or `i` to open iOS. You can also use `npm run android` or `npm run ios`. For Expo Go on a physical device, scan the displayed QR code while connected to the same network.
 
-## Starter structure
+## Verify
 
-- `App.tsx` contains the navigator and placeholder screens.
-- `src/types/product.ts` contains the starter product type.
-- `__tests__/starter.test.ts` contains the Jest smoke test.
-- `app.json` contains the Expo app configuration.
+```sh
+npm run typecheck
+npm test
+```
 
-## Customization
+The tests use Jest and React Native Testing Library with mocked network responses. They cover initial product loading and selection, an API failure and retry, an empty catalog, refresh recovery, favorite state shared across screens, and image fallback.
 
-- The `ProductDetail` route is registered but has no navigation entry point.
-- Replace the placeholder screens and wire navigation as needed.
-- Mock network calls in tests instead of relying on the live Fake Store API.
-- You may reorganize the project as needed.
-- Do not commit secrets or credentials.
+## Implementation
+
+- **Expo and React Native** provide the runtime and native UI. The catalog uses `FlatList` and pull-to-refresh.
+- **React Navigation** uses a bottom-tab navigator inside a typed native stack. The detail route carries the selected product snapshot, so it can open from either tab.
+- **React Context** stores favorites by product ID above the navigator. This gives every screen the same favorite status and prevents duplicate entries.
+- **Fetch** loads `https://fakestoreapi.com/products`. A failed refresh keeps the last successful catalog visible and offers a retry. Images display a text placeholder if they cannot load.
+
+## Assumptions and limitations
+
+- The app displays prices in USD because the API supplies numeric prices without a currency field.
+- Favorites are stored for the current app session and reset when the app is restarted. A saved favorite keeps the product snapshot captured when it was added.
+- The catalog and images depend on the public service. A connection is required for a fresh catalog. No account or credentials are required.
+
+See the [implementation plan and Agentic Development Workflow](docs/superpowers/plans/2026-12-29-product-explorer.md).

@@ -32,6 +32,7 @@
   },
   "jest": {
     "preset": "jest-expo",
+    "watchman": false,
     "testMatch": [
       "**/__tests__/**/*.test.ts",
       "**/__tests__/**/*.test.tsx"
