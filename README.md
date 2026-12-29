@@ -1,6 +1,6 @@
 # Product Explorer
 
-An Expo and TypeScript app for browsing the Fake Store catalog, viewing product details and saving favorites. The Products and Favorites tabs both open the same detail screen. The Products screen offers category filtering and sorting by price or name through bottom sheets.
+An Expo and TypeScript app for browsing the Fake Store catalog, viewing product details and saving favorites. Tap a product photo on its detail screen to view it full-screen and zoom with a pinch or double-tap. The Products and Favorites tabs both open the same detail screen. The Products screen offers category filtering and sorting by price or name through bottom sheets.
 
 ## Prerequisites
 

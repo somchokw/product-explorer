@@ -26,6 +26,8 @@ export const th: typeof en = {
   emptyProducts: 'ไม่มีสินค้าให้แสดง',
   emptyFavorites: 'ยังไม่มีรายการโปรด',
   emptyFavoritesHint: 'เพิ่มสินค้าเป็นรายการโปรดเพื่อกลับมาดูภายหลัง',
+  openImage: title => `เปิดรูป ${title} แบบเต็มหน้าจอ`,
+  closeImage: 'ปิดรูป',
   imageUnavailable: 'แสดงรูปภาพไม่ได้',
   description: 'คำอธิบาย',
   addFavorite: 'เพิ่มในรายการโปรด',

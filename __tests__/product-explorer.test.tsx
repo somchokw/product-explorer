@@ -11,11 +11,19 @@ import type { Product } from '../src/types/product';
 
 jest.mock('lucide-react-native', () => ({
   Heart: () => null,
+  Maximize2: () => null,
   HeartOff: () => null,
   ListFilter: () => null,
   ArrowDownUp: () => null,
   Check: () => null,
   X: () => null,
+}));
+
+jest.mock('react-native-image-viewing', () => ({
+  __esModule: true,
+  default: ({ HeaderComponent, visible }: { HeaderComponent: React.ComponentType; visible: boolean }) => (
+    visible ? <HeaderComponent /> : null
+  ),
 }));
 
 jest.mock('expo-localization', () => ({
@@ -185,4 +193,18 @@ test('handles a successful HTTP response with invalid product data', async () =>
   renderCatalog();
   expect(await screen.findByText('Could not load products.')).toBeOnTheScreen();
   expect(screen.getByRole('button', { name: 'Retry' })).toBeOnTheScreen();
+});
+
+
+test('opens and closes the full-screen product image from the detail screen', () => {
+  render(
+    <FavoritesProvider>
+      <ProductDetailScreen route={{ key: 'detail', name: 'ProductDetail', params: { product: bag } }} />
+    </FavoritesProvider>,
+  );
+  expect(screen.queryByRole('button', { name: 'Close image' })).toBeNull();
+  fireEvent.press(screen.getByRole('button', { name: 'Open full-screen image of Canvas backpack' }));
+  fireEvent.press(screen.getByRole('button', { name: 'Close image' }));
+  expect(screen.queryByRole('button', { name: 'Close image' })).toBeNull();
+  expect(screen.getByText(bag.title)).toBeOnTheScreen();
 });

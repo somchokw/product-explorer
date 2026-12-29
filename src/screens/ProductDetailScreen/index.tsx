@@ -1,7 +1,7 @@
 import { AppText } from '../../components/AppText';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Pressable, ScrollView, View } from 'react-native';
-import { ProductImage } from '../../components/ProductImage';
+import { ZoomableImage } from '../../components/ZoomableImage';
 import { useProductDetailViewModel } from '../../viewModels/useProductDetailViewModel';
 import { useLocalization } from '../../localization';
 import { useAppearance } from '../../theme';
@@ -19,7 +19,7 @@ export function ProductDetailScreen({ route }: Props) {
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
-      <ProductImage uri={product.image} style={styles.image} />
+      <ZoomableImage uri={product.image} title={product.title} style={styles.image} />
       <View style={styles.summary}>
         <AppText weight="semibold" style={styles.category}>{formatCategory(product.category)}</AppText>
         <AppText accessibilityRole="header" weight="bold" style={styles.title}>{product.title}</AppText>

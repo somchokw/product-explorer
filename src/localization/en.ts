@@ -24,6 +24,8 @@ export const en = {
   emptyProducts: 'No products available',
   emptyFavorites: 'No favorites yet',
   emptyFavoritesHint: 'Save a product to find it here later.',
+  openImage: (title: string) => `Open full-screen image of ${title}`,
+  closeImage: 'Close image',
   imageUnavailable: 'Image unavailable',
   description: 'Description',
   addFavorite: 'Add to favorites',
