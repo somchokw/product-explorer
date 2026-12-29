@@ -18,6 +18,16 @@ npm start
 
 Press `a` to open Android or `i` to open iOS. You can also use `npm run android` or `npm run ios`. For Expo Go on a physical device, scan the displayed QR code while connected to the same network.
 
+## User guide
+
+[Watch the Android walkthrough (MP4)](docs/app-walkthrough.mp4). The video shows the Thai interface, from opening a product photo full-screen to saving the item and finding it in Favorites.
+
+1. Open **Products** (สินค้า) and tap a product to see its photo, price, and description.
+2. Tap the photo to open it full-screen. Pinch or double-tap to zoom, then tap **Close image** (ปิดรูป) to return to the details.
+3. Tap **Add to favorites** (เพิ่มในรายการโปรด). Use the back arrow, then open **Favorites** (รายการโปรด) to find the saved item. Tap the remove button next to the item to take it off the list.
+4. In **Products**, use **Filter** (กรอง) to choose a category and **Sort** (เรียงลำดับ) to order by price or name. Choose **All categories** (ทุกหมวดหมู่) to clear the category filter.
+5. Pull down on the product list to refresh. If a request fails, tap **Retry** (ลองอีกครั้ง).
+
 ## Appearance and language
 
 The app follows the device’s light or dark appearance. On supported iOS 26+ devices, the bottom tab bar uses native Liquid Glass. The solid tab bar is used on other platforms and when Reduce Transparency is enabled. The device’s preferred language selects Thai or English, with English used for other languages. Prices stay in USD with locale-aware formatting. Product titles and descriptions are displayed as supplied by the API.
@@ -26,7 +36,7 @@ The app follows the device’s light or dark appearance. On supported iOS 26+ de
 
 ```sh
 npm run typecheck
-npm test
+npm run test:coverage
 ```
 
 The tests use Jest and React Native Testing Library with mocked network responses. They cover initial product loading and selection, an API failure and retry, an empty catalog, refresh recovery, favorite state shared across screens, image fallback, Thai copy, category and price sorting, and invalid API data.

@@ -15,14 +15,14 @@ export const lightColors = {
 export type Palette = typeof lightColors;
 
 export const darkColors: Palette = {
-  canvas: '#111A16',
-  surface: '#1A2721',
-  ink: '#EFF8F2',
-  secondary: '#AAC0B4',
-  accent: '#82D8B1',
-  tint: '#243E32',
-  border: '#334C3F',
-  onAccent: '#11271C',
+  canvas: '#1C1C1E',
+  surface: '#2C2C2E',
+  ink: '#F5F5F7',
+  secondary: '#ABABB0',
+  accent: '#66B8FF',
+  tint: '#102A46',
+  border: '#3A3A3C',
+  onAccent: '#102033',
   imageCanvas: '#FFFFFF',
 };
 

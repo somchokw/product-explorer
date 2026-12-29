@@ -3,7 +3,9 @@ import type { en } from './en';
 export const th: typeof en = {
   products: 'สินค้า',
   favorites: 'รายการโปรด',
+  back: 'ย้อนกลับ',
   detail: 'รายละเอียดสินค้า',
+  startingApp: 'กำลังเปิด Product Explorer…',
   loading: 'กำลังโหลดสินค้า…',
   loadError: 'โหลดรายการสินค้าไม่สำเร็จ',
   refreshError: 'รีเฟรชรายการสินค้าไม่สำเร็จ',

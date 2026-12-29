@@ -1,19 +1,15 @@
-import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
-import { useContext, useState } from 'react';
-import { FlatList, RefreshControl, View } from 'react-native';
-import { catalogStyles } from '../../components/catalogStyles';
-import { ProductRow } from '../../components/ProductRow';
+import { useState } from 'react';
+import { RefreshControl, View } from 'react-native';
+import { ProductList } from '../../components/catalog/ProductList';
 import { Status } from '../../components/Status';
 import { useLocalization } from '../../localization';
 import type { OpenProduct } from '../../navigations/types';
-import { space, useAppearance } from '../../theme';
+import { useAppearance } from '../../theme';
 import { useProductsViewModel } from '../../viewModels/useProductsViewModel';
 import { CatalogOptions } from './components/CatalogOptions';
-import { optionStyles } from './styles';
+import { catalogToolbarHeight, optionStyles } from './styles';
 
-export function ProductsScreen({ onOpen, overlayTabBar }: { onOpen: OpenProduct; overlayTabBar?: boolean }) {
-  const tabBarHeight = useContext(BottomTabBarHeightContext) ?? 0;
-  const bottomPadding = space.lg + (overlayTabBar ? tabBarHeight : 0);
+export function ProductsScreen({ onOpen, bottomInset, nativeTabBar, glassSheet }: { onOpen: OpenProduct; bottomInset?: number; nativeTabBar?: boolean; glassSheet?: boolean }) {
   const { colors, dark } = useAppearance();
   const { copy, locale } = useLocalization();
   const viewModel = useProductsViewModel(locale);
@@ -23,7 +19,7 @@ export function ProductsScreen({ onOpen, overlayTabBar }: { onOpen: OpenProduct;
 
   if (!products) {
     return (
-      <View style={catalogStyles.empty}>
+      <View style={styles.empty}>
         {hasError ? (
           <Status title={copy.loadError} retry={reload} />
         ) : (
@@ -35,23 +31,18 @@ export function ProductsScreen({ onOpen, overlayTabBar }: { onOpen: OpenProduct;
 
   return (
     <View style={styles.screen}>
-      <CatalogOptions
-        sheet={sheet}
-        openSheet={setSheet}
-        category={category}
-        categories={viewModel.categories}
-        selectCategory={setCategory}
-        sort={viewModel.sort}
-        selectSort={viewModel.setSort}
-      />
-      <FlatList
+      <ProductList
         accessibilityLabel={copy.products}
-        data={products}
-        keyExtractor={product => String(product.id)}
-        contentContainerStyle={[catalogStyles.list, { paddingBottom: bottomPadding }]}
+        products={products}
+        topInset={catalogToolbarHeight}
+        bottomInset={bottomInset}
+        nativeTabBar={nativeTabBar}
+        onOpen={onOpen}
+        isFavorite={product => favorites.has(product.id)}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
+            progressViewOffset={catalogToolbarHeight}
             onRefresh={reload}
             tintColor={colors.accent}
             colors={[colors.accent]}
@@ -60,25 +51,24 @@ export function ProductsScreen({ onOpen, overlayTabBar }: { onOpen: OpenProduct;
         ListHeaderComponent={hasError ? (
           <Status title={copy.refreshError} retry={reload} />
         ) : undefined}
-        ListEmptyComponent={
-          <View style={catalogStyles.empty}>
-            {category === null ? (
-              <Status title={copy.emptyProducts} />
-            ) : (
-              <Status
-                title={copy.noMatches}
-                action={{ label: copy.clearFilter, onPress: () => setCategory(null) }}
-              />
-            )}
-          </View>
-        }
-        renderItem={({ item }) => (
-          <ProductRow
-            product={item}
-            isFavorite={favorites.has(item.id)}
-            onOpen={() => onOpen(item)}
+        emptyState={category === null ? (
+          <Status title={copy.emptyProducts} />
+        ) : (
+          <Status
+            title={copy.noMatches}
+            action={{ label: copy.clearFilter, onPress: () => setCategory(null) }}
           />
         )}
+      />
+      <CatalogOptions
+        sheet={sheet}
+        openSheet={setSheet}
+        category={category}
+        categories={viewModel.categories}
+        selectCategory={setCategory}
+        sort={viewModel.sort}
+        selectSort={viewModel.setSort}
+        glass={glassSheet}
       />
     </View>
   );

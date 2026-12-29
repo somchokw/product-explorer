@@ -1,7 +1,9 @@
 export const en = {
   products: 'Products',
   favorites: 'Favorites',
+  back: 'Go back',
   detail: 'Product detail',
+  startingApp: 'Starting Product Explorer…',
   loading: 'Loading products…',
   loadError: 'Could not load products.',
   refreshError: 'Could not refresh products.',

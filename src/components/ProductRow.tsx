@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { useLocalization } from '../localization';
 import { darkColors, lightColors, space, useAppearance, type Palette } from '../theme';
 import type { Product } from '../types/product';
+import { IconButton } from './common/IconButton';
 import { ProductImage } from './ProductImage';
 
 type Props = {
@@ -36,14 +37,14 @@ export function ProductRow({ product, isFavorite, onOpen, onRemove }: Props) {
         {isFavorite && !onRemove && <Heart size={18} color={colors.accent} fill={colors.accent} />}
       </Pressable>
       {onRemove && (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={copy.removeProduct(product.title)}
+        <IconButton
+          label={copy.removeProduct(product.title)}
           onPress={onRemove}
-          style={({ pressed }) => [styles.remove, pressed && styles.pressed]}
+          style={styles.remove}
+          pressedStyle={styles.pressed}
         >
           <HeartOff size={20} color={colors.accent} />
-        </Pressable>
+        </IconButton>
       )}
     </View>
   );
@@ -64,7 +65,7 @@ const createStyles = (colors: Palette) => StyleSheet.create({
   info: { flex: 1, gap: space.xs },
   title: { color: colors.ink, fontSize: 15, lineHeight: 21 },
   price: { color: colors.accent, fontSize: 16 },
-  remove: { minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
+  remove: { minWidth: 48, minHeight: 48 },
   pressed: { backgroundColor: colors.tint },
 });
 
